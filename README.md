@@ -54,8 +54,8 @@ fyllda sägs hela ordet högt. Sex ord → fest där varje byggt ord kan tryckas
 | bollen | boll + en | boll |
 | hästen | häst + en | häst |
 | musen | mus + en | mus |
-| blomman | blomm + an | blomma |
-| stjärnan | stjärn + an | stjärna |
+| blomman | blom + man | blomma |
+| stjärnan | stjär + nan | stjärna |
 
 Distraktorn är alltid en stavelse som hör till ett annat ord i listan, aldrig "en"/"an" i fel
 ord (den kan alltså vara rätt ljud men fel ord — det är meningen att barnet ska lyssna på helheten).

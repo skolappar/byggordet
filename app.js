@@ -37,8 +37,8 @@ const ORD = [
   { ord: 'bollen', stav: ['boll', 'en'], bild: 'boll' },
   { ord: 'hästen', stav: ['häst', 'en'], bild: 'häst' },
   { ord: 'musen', stav: ['mus', 'en'], bild: 'mus' },
-  { ord: 'blomman', stav: ['blomm', 'an'], bild: 'blomma' },
-  { ord: 'stjärnan', stav: ['stjärn', 'an'], bild: 'stjärna' }
+  { ord: 'blomman', stav: ['blom', 'man'], bild: 'blomma' },
+  { ord: 'stjärnan', stav: ['stjär', 'nan'], bild: 'stjärna' }
 ];
 const RUNDOR = 6;
 const ALLA_STAV = [];
@@ -304,14 +304,18 @@ const RITA = {
     }
   },
   boll() {
-    el(0, 2, 34, 34, '#d9553f');
-    ctx.save();
-    ctx.beginPath(); ctx.arc(0, 2, 34, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = '#fffaf3';
-    ctx.beginPath(); ctx.moveTo(-34, 2); ctx.quadraticCurveTo(0, -30, 34, 2);
-    ctx.quadraticCurveTo(0, 34, -34, 2); ctx.fill();
-    ctx.restore();
-    el(-11, -10, 11, 8, 'rgba(255,255,255,.45)');
+    // a beach ball: six coloured wedges and an outline, so it reads as a ball (not a mouth)
+    const cols = ['#e2553f', '#fffaf3', '#f2c230', '#fffaf3', '#3f8fd2', '#fffaf3'];
+    for (let i = 0; i < 6; i++) {
+      const a0 = -Math.PI / 2 + i * Math.PI / 3, a1 = a0 + Math.PI / 3;
+      ctx.beginPath(); ctx.moveTo(0, 2); ctx.arc(0, 2, 34, a0, a1); ctx.closePath();
+      ctx.fillStyle = cols[i]; ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(90,70,50,.55)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 2, 34, 0, Math.PI * 2); ctx.stroke();
+    el(0, 2, 6, 6, '#fffaf3');
+    ctx.beginPath(); ctx.arc(0, 2, 6, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.stroke();
+    el(-13, -12, 9, 6, 'rgba(255,255,255,.55)');
   },
   häst() {
     // a horse from the side: four long legs with hooves, a long neck, a long head with an ear, a mane and a tail
@@ -390,7 +394,7 @@ function drawBg() {
   // sol uppe till vänster
   // (till höger om Kottens hörn, 80 × 80 uppe till vänster)
   const sunR = Math.min(W, H) * 0.055;
-  el(Math.max(W * 0.10, 84 + sunR), H * 0.09, sunR, sunR, 'rgba(255,231,150,.75)');
+  el(Math.max(W * 0.10, 84 + sunR), L.portrait ? sunR + 10 : H * 0.09, sunR, sunR, 'rgba(255,231,150,.75)');
 
   // kullar
   ctx.fillStyle = '#c2e0ae';

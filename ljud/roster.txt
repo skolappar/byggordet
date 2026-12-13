@@ -30,9 +30,10 @@ fisk
 boll
 häst
 mus
-blomm
-an
-stjärn
+blom
+man
+stjär
+nan
 Nästan. Prova igen.
 Rätt!
 Bra jobbat! Alla ord är byggda.

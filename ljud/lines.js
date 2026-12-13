@@ -30,9 +30,10 @@ window.__ROST = {
  "boll": "byggordet-29",
  "häst": "byggordet-30",
  "mus": "byggordet-31",
- "blomm": "byggordet-32",
- "an": "byggordet-33",
- "stjärn": "byggordet-34",
+ "blom": "byggordet-32",
+ "man": "byggordet-33",
+ "stjär": "byggordet-34",
+ "nan": "byggordet-38",
  "Nästan. Prova igen.": "byggordet-35",
  "Rätt!": "byggordet-36",
  "Bra jobbat! Alla ord är byggda.": "byggordet-37"
