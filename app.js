@@ -566,7 +566,7 @@ function drawIntro() {
   G.hits.push(drawVidare(L.cx, by, r, 'play', COL.mint));
   text('Tryck för att börja', L.cx, by + r + clamp(H * 0.028, 12, 22), clamp(Math.min(W, H) * 0.026, 11, 17), COL.dim, 'center');
 
-  drawKotten(L.kX, L.kFeet, L.kW, true);
+  drawKotten(L.kX, L.kFeet, Math.max(L.kW, 116), true);   // start screen: 110-140 px by Skolappar's guide
 }
 
 function drawSpel() {
@@ -638,7 +638,7 @@ function drawFest() {
   const r = clamp(Math.min(W, H) * (L.portrait ? 0.070 : 0.080), 30, 56);
   const by = H - r - 26;
   G.hits.push(drawVidare(W * (L.portrait ? 0.5 : 0.86), by, r, 'igen', COL.coral));
-  drawKotten(L.kX, L.kFeet, L.kW * (L.portrait ? 0.9 : 1), true);
+  drawKotten(L.kX, L.kFeet, Math.max(L.kW * (L.portrait ? 0.9 : 1), 116), true);
 }
 
 /* ---------------- spel ---------------- */
